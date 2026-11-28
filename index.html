@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#11100e">
+<title>CREATE SERVER — Minecraft</title>
+<style>
+:root{--bg:#0d0e10;--panel:#17191c;--panel2:#202328;--line:#34383e;--text:#f3f0e9;--muted:#aaa69d;--copper:#e18a3b;--gold:#ffc36a;--purple:#a78bfa}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#49301d 0,transparent 42%),var(--bg);color:var(--text);font-family:Inter,Segoe UI,Arial,sans-serif;line-height:1.55}
+a{color:inherit;text-decoration:none}.wrap{width:min(1120px,calc(100% - 36px));margin:auto}
+header{position:sticky;top:0;z-index:10;background:#0d0e10eF;backdrop-filter:blur(12px);border-bottom:1px solid #ffffff12}
+nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{display:flex;align-items:center;gap:11px;font-weight:900;letter-spacing:1.5px}.gear{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,var(--gold),#a84d20);display:grid;place-items:center;color:#1a120b;font-size:24px;box-shadow:0 0 28px #d67c3540}
+.navlinks{display:flex;gap:22px;color:var(--muted);font-size:14px}.navlinks a:hover{color:var(--gold)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:12px 18px;border-radius:10px;background:linear-gradient(135deg,#f0a64e,#c86c2b);color:#1b120a;font-weight:800;border:0;cursor:pointer;box-shadow:0 8px 25px #c86c2b2b}.btn.secondary{background:#25282d;color:var(--text);border:1px solid var(--line);box-shadow:none}
+.hero{padding:74px 0 54px}.hero-box{position:relative;overflow:hidden;border:1px solid #9c633c66;border-radius:24px;padding:clamp(28px,6vw,70px);background:linear-gradient(110deg,#171614f5,#1c1b1af0 52%,#332115e8),radial-gradient(circle at 90% 10%,#d87c3244,transparent 38%);min-height:390px;display:flex;align-items:center}
+.hero-box:before,.hero-box:after{content:"";position:absolute;border:1px solid #d58a4730;border-radius:50%;width:360px;height:360px;right:7%;top:8%;box-shadow:0 0 0 18px #d58a4708,0 0 0 40px #d58a4706}
+.hero-box:after{width:240px;height:240px;right:12%;top:23%;border-style:dashed;animation:spin 70s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.hero-content{position:relative;z-index:1;max-width:650px}.eyebrow{color:var(--gold);font-weight:800;text-transform:uppercase;letter-spacing:3px;font-size:12px}.hero h1{font-size:clamp(42px,8vw,82px);line-height:.95;letter-spacing:-3px;margin:16px 0}.hero h1 span{color:var(--gold);text-shadow:0 5px 0 #7b3d1d}.hero p{color:#c9c2b8;max-width:560px;font-size:17px}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}.chips{display:flex;gap:9px;flex-wrap:wrap;margin-top:26px}.chip{font-size:12px;color:#e5d8c8;border:1px solid #ffffff20;background:#ffffff08;border-radius:99px;padding:6px 11px}
+section{padding:38px 0}.section-head{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:20px}.section-head h2{font-size:30px;margin:0}.section-head p{color:var(--muted);margin:4px 0 0}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{background:linear-gradient(145deg,#1b1e22,#141619);border:1px solid var(--line);border-radius:16px;padding:22px}.card h3{margin:0 0 8px;font-size:18px}.card p{margin:0;color:var(--muted);font-size:14px}.icon{font-size:25px;margin-bottom:12px}
+.server-info{display:grid;grid-template-columns:1fr 1fr;gap:16px}.info-card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px}.info-label{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:1.5px}.info-value{font-size:22px;font-weight:800;margin:8px 0 14px;overflow-wrap:anywhere}.copyrow{display:flex;gap:8px}.copyrow code{flex:1;min-width:0;padding:12px;background:#0d0f11;border:1px solid var(--line);border-radius:9px;color:var(--gold);overflow-wrap:anywhere}
+.banner{border:1px solid #9c633c66;border-radius:18px;overflow:hidden;background:linear-gradient(115deg,#392313,#191b20 60%,#27203a);padding:28px;position:relative}.banner:after{content:"⚙";position:absolute;right:5%;top:-45px;font-size:210px;color:#f2a34b12}.banner strong{font-size:clamp(24px,4vw,38px);display:block;position:relative;z-index:1}.banner span{color:#d9c9b7;position:relative;z-index:1}
+.mod-cats{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.modbox{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px}.modbox h3{color:var(--gold);font-size:16px;margin:0 0 10px}.tags{display:flex;flex-wrap:wrap;gap:7px}.tag{font-size:12px;padding:6px 9px;background:#25282d;border:1px solid #3a3e45;border-radius:7px;color:#ddd8d0}
+.rules{counter-reset:rule;display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.rule{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;color:#d5d0c8}.rule:before{counter-increment:rule;content:"0" counter(rule);color:var(--gold);font-weight:900;margin-right:10px}
+.discord{display:flex;align-items:center;justify-content:space-between;gap:22px;background:linear-gradient(110deg,#25213a,#17191f);border:1px solid #514477;border-radius:18px;padding:26px}.discord h2{margin:0 0 6px}.discord p{margin:0;color:#c2bbd4}
+footer{padding:35px 0 45px;color:#777;border-top:1px solid #ffffff12;margin-top:40px;font-size:13px}.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.notice{font-size:12px;color:#9b958b;margin-top:12px}
+@media(max-width:760px){.navlinks{display:none}.grid{grid-template-columns:1fr}.mod-cats,.rules,.server-info{grid-template-columns:1fr}.hero{padding-top:34px}.hero-box{min-height:420px}.hero-box:before{right:-35%;top:22%}.hero-box:after{right:-15%;top:34%}.discord{align-items:flex-start;flex-direction:column}.section-head{align-items:flex-start;flex-direction:column}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><nav>
+<a class="brand" href="#top"><span class="gear">⚙</span><span>CREATE <span style="color:var(--gold)">SERVER</span></span></a>
+<div class="navlinks"><a href="#about">О сервере</a><a href="#mods">Моды</a><a href="#rules">Правила</a><a href="#join">Подключение</a></div>
+<a class="btn" href="#join">Играть</a>
+</nav></div></header>
+<main id="top">
+<div class="wrap hero"><div class="hero-box"><div class="hero-content">
+<div class="eyebrow">Minecraft • Modded survival</div>
+<h1><span>CREATE</span><br>SERVER</h1>
+<p>Мир механизмов, поездов, дирижаблей и больших инженерных проектов. Строй, автоматизируй и исследуй вместе с друзьями.</p>
+<div class="actions"><a class="btn" href="#join">⚙ Подключиться</a><a class="btn secondary" href="https://discord.gg/hqnbZTykk" target="_blank" rel="noopener">Discord ↗</a></div>
+<div class="chips"><span class="chip">Minecraft 1.21.1</span><span class="chip">Create & Add-ons</span><span class="chip">NeoForge pack</span></div>
+</div></div></div>
+<section id="about"><div class="section-head"><div><h2>Добро пожаловать!</h2><p>Твоя следующая большая постройка начинается здесь.</p></div></div>
+<div class="grid">
+<div class="card"><div class="icon">⚙️</div><h3>Инженерия Create</h3><p>Механизмы, фабрики, логистика и автоматизация производства.</p></div>
+<div class="card"><div class="icon">🚂</div><h3>Большой мир</h3><p>Исследуй новые биомы, прокладывай железные дороги и строй базы.</p></div>
+<div class="card"><div class="icon">✈️</div><h3>Техника и приключения</h3><p>Воздушные суда, сложные технологии и дополнительные игровые возможности.</p></div>
+</div></section>
+<section><div class="banner"><strong>ПОСТРОЙ. АВТОМАТИЗИРУЙ. ИССЛЕДУЙ.</strong><span>CREATE SERVER — твоя инженерная история в Minecraft.</span></div></section>
+<section id="join"><div class="section-head"><div><h2>Подключение</h2><p>Сохрани адрес и заходи в игру.</p></div></div>
+<div class="server-info">
+<div class="info-card"><div class="info-label">Адрес сервера</div><div class="info-value">play.create.server.com</div><div class="copyrow"><code id="ip">play.create.server.com</code><button class="btn" onclick="copyIP()">Копировать</button></div><div class="notice">Если адрес ещё не подключён через DNS к хостингу, подключение пока не заработает.</div></div>
+<div class="info-card"><div class="info-label">Версия Minecraft</div><div class="info-value">1.21.1</div><div class="info-label">Сборка</div><div style="font-weight:700;margin-top:5px">Create • NeoForge</div><div class="notice">Для входа используй ту же сборку модов, что и сервер.</div></div>
+</div></section>
+<section id="mods"><div class="section-head"><div><h2>Моды сборки</h2><p>Основные дополнения и технические моды вашего сервера.</p></div></div>
+<div class="mod-cats">
+<div class="modbox"><h3>⚙ Create и дополнения</h3><div class="tags">
+<span class="tag">Create</span><span class="tag">Create Aeronautics</span><span class="tag">Create Big Cannons</span><span class="tag">Create Big Cannons Going Ballistic</span><span class="tag">Create Copper Mixing</span><span class="tag">Create Electro Energetic</span><span class="tag">Create Hypertube</span><span class="tag">Create Nuclear</span><span class="tag">Create Picky Wheels</span><span class="tag">Create Blocks & Bogies</span><span class="tag">Create Connected</span><span class="tag">Create Copycats+</span><span class="tag">Create Diamond & Factory</span><span class="tag">Create Dragon Plus</span><span class="tag">Create Easy Structures</span><span class="tag">Create Enchantment Industry</span><span class="tag">Create Engine Engineer</span><span class="tag">Create Fluids Be Gone!</span><span class="tag">Create Power Grid</span><span class="tag">Create Templates & Gears</span><span class="tag">Create Totem Factory</span><span class="tag">Create Easier Goo</span><span class="tag">Create Tracks+</span><span class="tag">Create Unlimited</span><span class="tag">Create Utilities</span><span class="tag">Create Portal Logistics</span><span class="tag">Create Interiors</span><span class="tag">Create Loconautics</span><span class="tag">Create Pantograph & Wires</span><span class="tag">Create Toolworks</span><span class="tag">Create Ultimate Factory</span><span class="tag">Create Rail Grinding</span><span class="tag">Copycat Roller</span></div></div>
+<div class="modbox"><h3>🔫 Приключения и техника</h3><div class="tags"><span class="tag">Timeless & Classic Guns: Zero</span><span class="tag">CBC Advanced Technology</span><span class="tag">Aero Engine</span><span class="tag">Let It Walk!</span><span class="tag">Craftable Physics Staff</span><span class="tag">Molten Vents</span><span class="tag">Dynamic Weather</span><span class="tag">Terralith</span><span class="tag">Tree Harvester</span><span class="tag">Corpse</span></div></div>
+<div class="modbox"><h3>🧰 Интерфейс и удобство</h3><div class="tags"><span class="tag">AppleSkin</span><span class="tag">JEI</span><span class="tag">WTHIT</span><span class="tag">JourneyMap</span><span class="tag">Ok Zoomer</span><span class="tag">Elytra Slot</span><span class="tag">Simple Voice Chat</span><span class="tag">Sound Physics Remastered</span><span class="tag">Pretty Rain</span><span class="tag">Cinematic Interactions</span><span class="tag">Hold My Items Reforged</span></div></div>
+<div class="modbox"><h3>🔧 Библиотеки и оптимизация</h3><div class="tags"><span class="tag">Bad Packets</span><span class="tag">Caleus API</span><span class="tag">Cloth Config v15 API</span><span class="tag">Collective</span><span class="tag">Curious API</span><span class="tag">DragonLib</span><span class="tag">EntityCulling</span><span class="tag">FerriteCore</span><span class="tag">GeckoLib 4</span><span class="tag">Krypton FNP</span><span class="tag">Lithostitched</span><span class="tag">MezzConfig</span><span class="tag">ModernFix</span><span class="tag">Quantified API</span><span class="tag">Richie's Projectile Library</span><span class="tag">YetAnotherConfigLib</span></div></div>
+</div>
+<div class="notice">Список составлен по модам, которые ты прислал. Некоторые библиотеки и клиентские моды могут быть не нужны для установки на сервер.</div>
+</section>
+<section id="rules"><div class="section-head"><div><h2>Правила сервера</h2><p>Уважай игроков и береги общий мир.</p></div></div>
+<div class="rules">
+<div class="rule">Уважай других игроков. Без оскорблений, травли и спама.</div>
+<div class="rule">Не используй читы, X-Ray и запрещённые способы получения преимуществ.</div>
+<div class="rule">Не гриферствуй и не присваивай чужие постройки и ресурсы.</div>
+<div class="rule">Не создавай чрезмерную нагрузку на сервер механизмами и фермами.</div>
+<div class="rule">Не мешай игровому процессу другим участникам.</div>
+<div class="rule">Слушай администрацию и сообщай о найденных ошибках.</div>
+</div><div class="notice">Правила примерные — перед публикацией измени их под решения администрации.</div></section>
+<section><div class="discord"><div><h2>Наше Discord-сообщество</h2><p>Общайся, задавай вопросы, делись постройками и следи за новостями.</p></div><a class="btn" href="https://discord.gg/hqnbZTykk" target="_blank" rel="noopener">Войти в Discord ↗</a></div></section>
+</div>
+</main>
+<footer><div class="wrap foot"><span>© CREATE SERVER • Неофициальный Minecraft-сервер</span><span>Сделано для инженеров и исследователей ⚙</span></div></footer>
+<script>
+function copyIP(){const ip=document.getElementById('ip').textContent;navigator.clipboard?.writeText(ip).then(()=>alert('IP скопирован!')).catch(()=>alert('Адрес сервера: '+ip));}
+</script>
+</body></html>
